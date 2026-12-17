@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Hallucinations &amp; Fact-Check Manual</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>AI Hallucinations &amp; Fact-Check Manual</h1>
+    <p>A plain-English field guide for students and everyday AI users. Spot fake citations, invented dates, and plausible nonsense in 3 minutes.</p>
+  </header>
+
+  <nav>
+    <a href="#why">Why AI Makes Things Up</a>
+    <a href="#red-flags">5 Red Flags</a>
+    <a href="#checklist">3-Minute Checklist</a>
+    <a href="#prompts">Prompt Habits</a>
+  </nav>
+
+  <main>
+    <section id="why">
+      <h2>1. Why AI Makes Things Up</h2>
+      <p>
+        Large language models (like ChatGPT, Claude, and Gemini) are <strong>pattern-predictors, not databases</strong>.
+        When you ask for a citation, date, or statistic, the AI predicts what a real answer <em>looks like</em> word by word.
+        Because it copies the confident tone of textbooks and journals, a completely fabricated answer sounds just as calm and polished as a true one.
+      </p>
+      <p>
+        <strong>The Golden Rule:</strong> If you didn't open the actual PDF, study, or webpage and read it yourself, you cannot cite it.
+      </p>
+    </section>
+
+    <section id="red-flags">
+      <h2>2. The Five Biggest Red Flags</h2>
+      <ul>
+        <li><strong>Exact Citations, DOIs, and URLs:</strong> AI frequently invents plausible-looking journal volumes, page numbers, and <code>10.1016/...</code> DOIs.</li>
+        <li><strong>Specific Dates and Statistics:</strong> Crisp numbers like <code>68%</code> or <code>March 4, 1913</code> are easy to blend with the wrong event.</li>
+        <li><strong>Obscure or Local Facts:</strong> The rarer the topic (local laws, niche history), the more likely AI fills in blanks with fiction.</li>
+        <li><strong>Direct Quotes:</strong> AI often wraps a paraphrase—or an invented sentence—inside quotation marks.</li>
+        <li><strong>Leading Questions:</strong> Asking "Why did X happen in 1995?" can cause AI to invent a story even if X happened in 1998.</li>
+      </ul>
+    </section>
+
+    <section id="checklist">
+      <h2>3. The 3-Minute Fact-Check Checklist</h2>
+      <p>Don't waste 30 minutes Googling every sentence. Triage the AI's output into Green, Yellow, and Red claims:</p>
+
+      <div class="triage-grid">
+        <div class="triage-card triage-green">
+          <h3>Green (Skip)</h3>
+          <p>Outlines, brainstorming, grammar rewrites of your own text, and common knowledge.</p>
+        </div>
+        <div class="triage-card triage-yellow">
+          <h3>Yellow (30s Check)</h3>
+          <p>Broad summaries, definitions, and everyday how-to steps.</p>
+        </div>
+        <div class="triage-card triage-red">
+          <h3>Red (Must Verify)</h3>
+          <p>Citations, DOIs, URLs, exact dates, statistics, quotes, and medical/legal/financial claims.</p>
+        </div>
+      </div>
+
+      <h3>Quick Lookup Table</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Claim Type</th>
+            <th>Where to Check</th>
+            <th>What to Search</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Academic paper</td>
+            <td>Google Scholar / PubMed</td>
+            <td><code>"Exact Paper Title"</code></td>
+          </tr>
+          <tr>
+            <td>DOI link</td>
+            <td>Browser address bar</td>
+            <td><code>https://doi.org/THE-DOI</code></td>
+          </tr>
+          <tr>
+            <td>Statistic</td>
+            <td>Google Search</td>
+            <td><code>Organization "number%" topic year</code></td>
+          </tr>
+          <tr>
+            <td>Quote</td>
+            <td>Google Search</td>
+            <td><code>"exact 6-8 word phrase" PersonName</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Pre-Submit Verification</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1"><strong>No blind citations:</strong> I opened every cited paper or link and confirmed it exists.</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2"><strong>No orphan stats:</strong> Every percentage or number has a real source I checked with Ctrl+F.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><strong>No fake quotes:</strong> Every quotation in "" was verified against a reliable source.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4"><strong>Dates checked:</strong> Any specific date in a Red claim was verified outside the AI chat.</label></li>
+      </ul>
+    </section>
+
+    <section id="prompts">
+      <h2>4. Copy-Paste Prompt Habits</h2>
+
+      <h3>Habit 1: Give Permission to Say "I Don't Know"</h3>
+      <div class="prompt-box">
+        <pre>Answer the question below using only facts you are highly confident about. If you are not sure about a date, statistic, or source, say "I am not sure" instead of guessing. Do not invent citations or URLs.</pre>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+      </div>
+
+      <h3>Habit 2: Summarize Only What You Paste</h3>
+      <div class="prompt-box">
+        <pre>Summarize the key findings from the text I pasted below. Use ONLY the information in this text. Do not add outside statistics, dates, or citations. If something is not mentioned in the text, say "Not stated in the provided text."</pre>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+      </div>
+
+      <h3>Habit 3: Separate "Claims to Verify"</h3>
+      <div class="prompt-box">
+        <pre>Write a clear, plain-English explanation of [TOPIC]. At the end, add a section called "Claims to Verify" that lists every specific date, statistic, name, or source you mentioned so I can double-check them.</pre>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>AI Hallucinations &amp; Fact-Check Manual &bull; Copyright &copy; 2026 Asdale Dynamics, LLC &bull; MIT License</p>
+  </footer>
+
+  <script>
+    function copyPrompt(btn) {
+      const text = btn.previousElementSibling.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = "Copied!";
+        setTimeout(() => { btn.innerText = original; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
